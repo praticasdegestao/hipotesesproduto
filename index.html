@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório Complementar — Equipes de Produto: diagnóstico, implantação e incentivos (H1–H21)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --mata:#12261E;          /* verde-mata escuro — fundo do hero */
+    --mata-2:#1C3A2D;
+    --polpa:#EDF1E5;         /* papel vegetal claro */
+    --papel:#F6F8F1;
+    --tinta:#17231C;
+    --tinta-2:#4A5A50;
+    --folha:#2E7D4F;         /* verde folha — contramedidas */
+    --urucum:#C7431A;        /* bloco A — poder e recursos */
+    --maracuja:#6B3FA0;      /* bloco B — desenho e informação */
+    --banana:#B07E07;        /* bloco C — cultura e governança */
+    --linha:rgba(23,35,28,.16);
+    --disp:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+    --corpo:"Newsreader",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--polpa); color:var(--tinta);
+    font-family:var(--corpo); font-size:17px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--maracuja);outline-offset:3px}
+
+  /* ---------- HERO ---------- */
+  .hero{background:var(--mata);color:var(--polpa);padding:60px 0 54px;position:relative;overflow:hidden}
+  .hero::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:6px;
+    background:linear-gradient(90deg,var(--urucum) 0 33.33%,var(--maracuja) 33.33% 66.66%,var(--banana) 66.66% 100%);
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+    color:#9FC7AC;margin:0 0 18px;
+  }
+  h1{
+    font-family:var(--disp);font-weight:800;font-size:clamp(2.1rem,5.4vw,3.9rem);
+    line-height:1.02;letter-spacing:-.025em;margin:0 0 22px;max-width:20ch;
+  }
+  h1 em{font-style:normal;color:#F2B705}
+  .lede{font-size:clamp(1.05rem,2.2vw,1.28rem);max-width:62ch;color:#D3E3D6;margin:0 0 34px}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:10px 26px;font-family:var(--mono);
+    font-size:.74rem;letter-spacing:.06em;color:#8FB69C;border-top:1px solid rgba(255,255,255,.16);padding-top:18px;
+  }
+
+  /* ---------- SIGNATURE: MAPA DO PODER ---------- */
+  .mapa{background:var(--mata-2);color:var(--polpa);padding:52px 0 58px}
+  .mapa h2{font-family:var(--disp);font-weight:600;font-size:1.5rem;margin:0 0 6px;letter-spacing:-.01em}
+  .mapa .sub{color:#A9C6B3;margin:0 0 30px;max-width:60ch;font-size:1rem}
+  .grid-poder{width:100%;border-collapse:collapse;font-size:.9rem}
+  .grid-poder th,.grid-poder td{border-bottom:1px solid rgba(255,255,255,.13);padding:14px 10px;text-align:center}
+  .grid-poder thead th{
+    font-family:var(--mono);font-weight:500;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
+    color:#8FB69C;vertical-align:bottom;line-height:1.35;
+  }
+  .grid-poder tbody th{text-align:left;font-family:var(--disp);font-weight:600;font-size:.95rem;color:#fff;white-space:nowrap}
+  .dot{display:inline-block;width:15px;height:15px;border-radius:50%}
+  .dot.on{background:#F2B705;box-shadow:0 0 0 5px rgba(242,183,5,.16)}
+  .dot.off{background:transparent;border:1.5px solid rgba(255,255,255,.3)}
+  .row-art td .dot.on{background:#F2B705}
+  .legenda{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:.7rem;color:#8FB69C;margin-top:16px;letter-spacing:.05em}
+  .tese{
+    margin-top:34px;border-left:4px solid #F2B705;padding:4px 0 4px 22px;
+    font-size:clamp(1.1rem,2.4vw,1.42rem);line-height:1.4;max-width:52ch;color:#fff;font-family:var(--disp);font-weight:400;
+  }
+
+  /* ---------- BLOCOS ---------- */
+  .secao{padding:64px 0 20px}
+  .bloco-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+  .bloco-tag{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+    color:#fff;padding:5px 11px;border-radius:3px;
+  }
+  .bloco-head h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.15rem);letter-spacing:-.02em;margin:0}
+  .bloco-desc{color:var(--tinta-2);max-width:62ch;margin:0 0 30px;font-size:1.02rem}
+
+  .card{
+    background:var(--papel);border:1px solid var(--linha);border-radius:6px;
+    padding:30px 30px 26px;margin-bottom:22px;position:relative;
+    border-top:5px solid var(--cor);
+  }
+  .card-top{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
+  .hnum{
+    font-family:var(--mono);font-weight:600;font-size:.78rem;letter-spacing:.06em;
+    color:#fff;background:var(--cor);padding:5px 9px;border-radius:3px;flex:none;margin-top:5px;
+  }
+  .card h3{font-family:var(--disp);font-weight:700;font-size:clamp(1.15rem,2.5vw,1.42rem);line-height:1.22;letter-spacing:-.015em;margin:0}
+  .card h3 span{display:block;font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--cor);margin-bottom:7px}
+  .enunciado{font-size:1.06rem;margin:0 0 20px}
+  .campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border-top:1px solid var(--linha)}
+  .campo{padding:17px 20px 17px 0;border-right:1px solid var(--linha)}
+  .campo:last-child{border-right:none;padding-right:0}
+  .campo+.campo{padding-left:20px}
+  .campo h4{
+    font-family:var(--mono);font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--tinta-2);margin:0 0 8px;font-weight:600;
+  }
+  .campo p{margin:0;font-size:.93rem;line-height:1.52}
+  .campo ul{margin:0;padding-left:17px;font-size:.93rem;line-height:1.5}
+  .campo li{margin-bottom:5px}
+  .evid{
+    font-family:var(--mono);font-size:.78rem;line-height:1.5;background:rgba(23,35,28,.045);
+    border-left:3px solid var(--cor);padding:11px 14px;margin:0 0 20px;color:var(--tinta)
+  }
+  .fix{border-top:1px solid var(--linha);margin-top:4px;padding-top:16px;display:flex;gap:12px;align-items:flex-start}
+  .fix-lab{
+    font-family:var(--mono);font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;
+    background:var(--folha);padding:4px 8px;border-radius:3px;flex:none;margin-top:3px;
+  }
+  .fix p{margin:0;font-size:.95rem}
+
+  /* ---------- PRIORIZAÇÃO ---------- */
+  .prio{background:var(--papel);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:60px 0}
+  .prio h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px}
+  .prio p.intro{color:var(--tinta-2);max-width:62ch;margin:0 0 28px}
+  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.prio-tbl{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px}
+  table.prio-tbl th,table.prio-tbl td{padding:13px 14px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}
+  table.prio-tbl thead th{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;color:var(--tinta-2);
+    border-bottom:2px solid var(--tinta);
+  }
+  table.prio-tbl tbody td:first-child{font-family:var(--mono);font-weight:600;white-space:nowrap}
+  .pill{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;padding:3px 8px;border-radius:99px;white-space:nowrap;display:inline-block}
+  .p-alto{background:rgba(199,67,26,.13);color:#9A3413}
+  .p-medio{background:rgba(176,126,7,.16);color:#7A5605}
+  .p-rapido{background:rgba(46,125,79,.14);color:#1F5A38}
+
+  /* ---------- PLANO ---------- */
+  .plano{padding:64px 0 20px}
+  .plano h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px}
+  .plano > .wrap > p.intro{color:var(--tinta-2);max-width:62ch;margin:0 0 30px}
+  .fases{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .fase{background:var(--papel);border:1px solid var(--linha);border-radius:6px;padding:24px}
+  .fase .q{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cor);margin-bottom:10px;font-weight:600}
+  .fase h3{font-family:var(--disp);font-weight:700;font-size:1.08rem;margin:0 0 12px;letter-spacing:-.01em}
+  .fase ul{margin:0;padding-left:17px;font-size:.93rem;line-height:1.5}
+  .fase li{margin-bottom:7px}
+
+  /* ---------- NOTA / RODAPÉ ---------- */
+  .nota{padding:56px 0 70px}
+  .nota-box{
+    background:var(--mata);color:var(--polpa);border-radius:6px;padding:34px 34px 30px;
+  }
+  .nota-box h2{font-family:var(--disp);font-weight:600;font-size:1.3rem;margin:0 0 12px}
+  .nota-box p{margin:0 0 12px;color:#CBDDD0;max-width:70ch;font-size:1rem}
+  .nota-box p:last-child{margin-bottom:0}
+  footer{background:var(--mata-2);color:#8FB69C;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;padding:26px 0;line-height:1.7}
+
+  /* ---------- MOTION ---------- */
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none;transition:none}
+  }
+  @media (max-width:680px){
+    body{font-size:16px}
+    .wrap{padding:0 20px}
+    .card{padding:24px 20px 22px}
+    .campo{border-right:none;border-bottom:1px solid var(--linha);padding:15px 0}
+    .campo+.campo{padding-left:0}
+    .campo:last-child{border-bottom:none;padding-bottom:0}
+    .grid-poder{font-size:.8rem}
+    .grid-poder th,.grid-poder td{padding:10px 4px}
+  }
+  @media print{
+    body{background:#fff}
+    .hero,.mapa,.nota-box,footer{background:#fff!important;color:#000!important}
+    .card{break-inside:avoid}
+    .rv{opacity:1;transform:none}
+  }
+
+/* ===== camada 2 ===== */
+
+  :root{
+    --mata:#12261E;
+    --mata-2:#1C3A2D;
+    --polpa:#EDF1E5;
+    --papel:#F6F8F1;
+    --tinta:#17231C;
+    --tinta-2:#4A5A50;
+    --folha:#2E7D4F;
+    --urucum:#C7431A;
+    --maracuja:#6B3FA0;
+    --banana:#B07E07;
+    --mare:#14606E;      /* Bloco D — gestão da mudança */
+    --acerola:#A8324A;   /* Bloco E — motivação */
+    --linha:rgba(23,35,28,.16);
+    --disp:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+    --corpo:"Newsreader",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--polpa);color:var(--tinta);font-family:var(--corpo);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+  :focus-visible{outline:3px solid var(--maracuja);outline-offset:3px}
+
+  /* HERO */
+  .hero{background:var(--mata);color:var(--polpa);padding:58px 0 52px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;
+    background:linear-gradient(90deg,var(--mare) 0 50%,var(--acerola) 50% 100%)}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#9FC7AC;margin:0 0 18px}
+  h1{font-family:var(--disp);font-weight:800;font-size:clamp(2rem,5vw,3.5rem);line-height:1.04;letter-spacing:-.025em;margin:0 0 22px;max-width:21ch}
+  h1 em{font-style:normal;color:#F2B705}
+  .lede{font-size:clamp(1.04rem,2.1vw,1.24rem);max-width:64ch;color:#D3E3D6;margin:0 0 32px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 26px;font-family:var(--mono);font-size:.73rem;letter-spacing:.06em;color:#8FB69C;border-top:1px solid rgba(255,255,255,.16);padding-top:18px}
+
+  /* NAV */
+  .nav{background:var(--mata-2);padding:20px 0}
+  .nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--mono);font-size:.75rem;letter-spacing:.05em}
+  .nav a{color:#A9C6B3;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+  .nav a:hover{color:#F2B705;border-bottom-color:#F2B705}
+
+  /* SEÇÕES */
+  .secao{padding:64px 0 12px}
+  .kicker{font-family:var(--mono);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cor,var(--folha));margin:0 0 10px;font-weight:600}
+  h2.tit{font-family:var(--disp);font-weight:700;font-size:clamp(1.6rem,3.6vw,2.3rem);letter-spacing:-.022em;margin:0 0 14px;max-width:24ch;line-height:1.1}
+  p.intro{color:var(--tinta-2);max-width:64ch;margin:0 0 32px;font-size:1.04rem}
+  h3.sub{font-family:var(--disp);font-weight:700;font-size:1.18rem;letter-spacing:-.01em;margin:44px 0 14px}
+  h3.sub:first-of-type{margin-top:0}
+
+  /* FASES HCMBOK */
+  .fases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:16px}
+  .fase{background:var(--papel);border:1px solid var(--linha);border-radius:6px;padding:22px;border-top:4px solid var(--mare)}
+  .fase .n{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mare);font-weight:600;margin-bottom:8px}
+  .fase h4{font-family:var(--disp);font-weight:700;font-size:1.05rem;margin:0 0 10px;letter-spacing:-.01em}
+  .fase p{margin:0 0 12px;font-size:.94rem;line-height:1.5}
+  .fase .prod{font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;color:var(--tinta-2);border-top:1px solid var(--linha);padding-top:10px;line-height:1.5}
+  .fase .prod b{color:var(--mare);font-weight:600}
+
+  /* CURVA */
+  .curva{background:var(--mata);border-radius:6px;padding:30px 28px 24px;color:var(--polpa);margin:28px 0 8px}
+  .curva h4{font-family:var(--disp);font-weight:600;font-size:1.1rem;margin:0 0 6px;color:#fff}
+  .curva p.c{color:#A9C6B3;margin:0 0 22px;font-size:.95rem;max-width:62ch}
+  .etapas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px}
+  .et{background:rgba(255,255,255,.06);padding:16px 14px;position:relative}
+  .et .num{font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;color:#8FB69C;margin-bottom:6px}
+  .et strong{font-family:var(--disp);font-size:.98rem;display:block;margin-bottom:6px;color:#fff}
+  .et span{font-size:.85rem;color:#BBD2C2;line-height:1.45;display:block}
+  .et.aqui{background:rgba(242,183,5,.16);box-shadow:inset 0 -3px 0 #F2B705}
+  .et.aqui .num{color:#F2B705}
+
+  /* TABELAS */
+  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:8px}
+  table.t{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px;background:var(--papel)}
+  table.t th,table.t td{padding:13px 14px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}
+  table.t thead th{font-family:var(--mono);font-size:.63rem;letter-spacing:.11em;text-transform:uppercase;color:var(--tinta-2);border-bottom:2px solid var(--tinta)}
+  table.t tbody td:first-child{font-weight:600}
+  .sev{font-family:var(--mono);font-size:.66rem;letter-spacing:.05em;padding:3px 8px;border-radius:99px;white-space:nowrap;display:inline-block}
+  .s-alta{background:rgba(199,67,26,.14);color:#9A3413}
+  .s-media{background:rgba(176,126,7,.16);color:#7A5605}
+  .s-baixa{background:rgba(46,125,79,.14);color:#1F5A38}
+  .cod{font-family:var(--mono);font-size:.78rem;color:var(--mare);font-weight:600}
+
+  /* CAIXAS */
+  .box{background:var(--papel);border:1px solid var(--linha);border-left:5px solid var(--cor,var(--folha));border-radius:5px;padding:24px 26px;margin:26px 0}
+  .box h4{font-family:var(--disp);font-weight:700;font-size:1.08rem;margin:0 0 10px;letter-spacing:-.01em}
+  .box p{margin:0 0 12px;font-size:.98rem}
+  .box p:last-child{margin-bottom:0}
+  .box ul{margin:0;padding-left:18px;font-size:.96rem}
+  .box li{margin-bottom:7px}
+  .cit{font-family:var(--corpo);font-style:italic;font-size:1.02rem;color:var(--tinta);border-left:3px solid var(--acerola);padding-left:18px;margin:22px 0;max-width:64ch}
+  .cit cite{display:block;font-style:normal;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--tinta-2);margin-top:10px;text-transform:uppercase}
+
+  /* ESTILOS BERGAMINI */
+  .estilos{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px;margin:8px 0 12px}
+  .est{background:var(--papel);border:1px solid var(--linha);border-radius:6px;padding:22px;border-top:4px solid var(--acerola)}
+  .est h4{font-family:var(--disp);font-weight:800;font-size:1.15rem;margin:0 0 4px;letter-spacing:-.01em}
+  .est .frase{font-family:var(--mono);font-size:.72rem;color:var(--acerola);letter-spacing:.03em;margin-bottom:14px}
+  .est .lab{font-family:var(--mono);font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;color:var(--tinta-2);margin:12px 0 5px;font-weight:600}
+  .est p{margin:0;font-size:.9rem;line-height:1.5}
+
+  /* HIPÓTESES */
+  .bloco-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+  .bloco-tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:5px 11px;border-radius:3px}
+  .card{background:var(--papel);border:1px solid var(--linha);border-radius:6px;padding:30px 30px 26px;margin-bottom:22px;border-top:5px solid var(--cor)}
+  .card-top{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
+  .hnum{font-family:var(--mono);font-weight:600;font-size:.78rem;letter-spacing:.06em;color:#fff;background:var(--cor);padding:5px 9px;border-radius:3px;flex:none;margin-top:5px}
+  .card h3{font-family:var(--disp);font-weight:700;font-size:clamp(1.12rem,2.4vw,1.38rem);line-height:1.22;letter-spacing:-.015em;margin:0}
+  .card h3 span{display:block;font-family:var(--mono);font-size:.64rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--cor);margin-bottom:7px}
+  .enunciado{font-size:1.04rem;margin:0 0 18px}
+  .evid{font-family:var(--mono);font-size:.76rem;line-height:1.55;background:rgba(23,35,28,.045);border-left:3px solid var(--cor);padding:11px 14px;margin:0 0 18px}
+  .campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border-top:1px solid var(--linha)}
+  .campo{padding:17px 20px 17px 0;border-right:1px solid var(--linha)}
+  .campo:last-child{border-right:none;padding-right:0}
+  .campo+.campo{padding-left:20px}
+  .campo h4{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2);margin:0 0 8px;font-weight:600}
+  .campo p{margin:0;font-size:.92rem;line-height:1.5}
+  .campo ul{margin:0;padding-left:17px;font-size:.92rem;line-height:1.48}
+  .campo li{margin-bottom:5px}
+  .fix{border-top:1px solid var(--linha);margin-top:4px;padding-top:16px;display:flex;gap:12px;align-items:flex-start}
+  .fix-lab{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--folha);padding:4px 8px;border-radius:3px;flex:none;margin-top:3px}
+  .fix p{margin:0;font-size:.94rem}
+
+  /* ROTEIRO */
+  .roteiro{background:var(--papel);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:60px 0}
+  .trilha{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .marco{background:#fff;border:1px solid var(--linha);border-radius:6px;padding:22px;border-top:4px solid var(--cor)}
+  .marco .q{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cor);font-weight:600;margin-bottom:9px}
+  .marco h4{font-family:var(--disp);font-weight:700;font-size:1.03rem;margin:0 0 10px}
+  .marco ul{margin:0;padding-left:17px;font-size:.9rem;line-height:1.5}
+  .marco li{margin-bottom:6px}
+
+  /* RODAPÉ */
+  .fontes{padding:56px 0 20px}
+  .fontes h2{font-family:var(--disp);font-weight:700;font-size:1.4rem;margin:0 0 16px}
+  .fontes ol{font-size:.9rem;color:var(--tinta-2);padding-left:20px;max-width:78ch}
+  .fontes li{margin-bottom:9px}
+  footer{background:var(--mata-2);color:#8FB69C;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;padding:26px 0;line-height:1.7;margin-top:40px}
+
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+  @media (max-width:680px){
+    body{font-size:16px}.wrap{padding:0 20px}
+    .card{padding:24px 20px 22px}
+    .campo{border-right:none;border-bottom:1px solid var(--linha);padding:15px 0}
+    .campo+.campo{padding-left:0}
+    .campo:last-child{border-bottom:none;padding-bottom:0}
+  }
+  @media print{
+    body{background:#fff}
+    .hero,.nav,.curva,footer{background:#fff!important;color:#000!important}
+    .card,.fase,.est{break-inside:avoid}
+    .rv{opacity:1;transform:none}
+  }
+
+  /* ---------- ESTRUTURA DO DOCUMENTO CONSOLIDADO ---------- */
+  .sumario{background:var(--mata-2);color:var(--polpa);padding:44px 0 48px}
+  .sumario h2{font-family:var(--disp);font-weight:600;font-size:1.25rem;margin:0 0 22px;color:#fff}
+  .sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px}
+  .sum-item{background:rgba(255,255,255,.05);padding:20px 18px;text-decoration:none;color:inherit;display:block;transition:background .2s ease;border-bottom:3px solid var(--cor)}
+  .sum-item:hover{background:rgba(255,255,255,.11)}
+  .sum-item .p{font-family:var(--mono);font-size:.63rem;letter-spacing:.13em;text-transform:uppercase;color:var(--cor);margin-bottom:8px;font-weight:600}
+  .sum-item strong{font-family:var(--disp);font-weight:700;font-size:1rem;display:block;margin-bottom:6px;color:#fff;line-height:1.25}
+  .sum-item span{font-size:.86rem;color:#B5CCBD;line-height:1.45;display:block}
+  @media (prefers-reduced-motion:reduce){.sum-item{transition:none}}
+
+  .parte-div{padding:56px 0 0}
+  .parte-div .inner{border-top:2px solid var(--cor);padding-top:22px;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+  .parte-div .rot{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cor);font-weight:600;flex:none}
+  .parte-div h2{font-family:var(--disp);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.15rem);letter-spacing:-.025em;margin:0;line-height:1.1}
+  .parte-div p{color:var(--tinta-2);max-width:64ch;margin:14px 0 0;font-size:1.02rem;flex-basis:100%}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Relatório Complementar ao Estudo de Benchmarking e Reestruturação Organizacional</p>
+    <h1>As equipes de produto não estão falhando. Elas estão <em>desarmadas</em> — e a mudança nunca foi conduzida.</h1>
+    <p class="lede">Vinte e uma hipóteses sobre por que o eixo por produto não entrega o que o desenho promete, o roteiro de implantação pelo ciclo de vida do HCMBoK® e o desenho dos incentivos segundo a psicodinâmica motivacional de Bergamini. Todas as hipóteses foram escritas para serem testadas, não para serem aceitas.</p>
+    <div class="meta">
+      <span>21 hipóteses · 5 partes · roteiro de 18 meses</span>
+      <span>160 empregados · 60 pesquisadores · 40 projetos</span>
+      <span>Documento de trabalho — uso interno</span>
+    </div>
+  </div>
+</header>
+
+<nav class="sumario">
+  <div class="wrap">
+    <h2>Sumário</h2>
+    <div class="sum-grid">
+      <a class="sum-item" href="#parte1" style="--cor:#F2B705">
+        <div class="p">Parte I</div><strong>Onde estão as alavancas</strong>
+        <span>Leitura do RACI: quem controla pessoas, orçamento, tempo, ciência e cadeia.</span></a>
+      <a class="sum-item" href="#parte2" style="--cor:var(--urucum)">
+        <div class="p">Parte II</div><strong>Hipóteses sobre o desenho · H1–H9</strong>
+        <span>Poder e recursos, desenho e informação, cultura e governança.</span></a>
+      <a class="sum-item" href="#parte3" style="--cor:var(--mare)">
+        <div class="p">Parte III</div><strong>Implantação com HCMBoK</strong>
+        <span>Impactos, cultura, ciclo de vida de seis fases, prontidão e riscos.</span></a>
+      <a class="sum-item" href="#parte4" style="--cor:var(--acerola)">
+        <div class="p">Parte IV</div><strong>Incentivos motivacionais</strong>
+        <span>O que não fazer, os quatro estilos e o reconhecimento sem condicionamento.</span></a>
+      <a class="sum-item" href="#parte5" style="--cor:var(--mare)">
+        <div class="p">Parte V</div><strong>Hipóteses sobre condução e motivação · H10–H21</strong>
+        <span>Doze hipóteses adicionais e o roteiro consolidado de 18 meses.</span></a>
+    </div>
+  </div>
+</nav>
+
+<div class="parte-div" id="parte1" style="--cor:#B8860B">
+  <div class="wrap"><div class="inner">
+    <span class="rot">Parte I</span>
+    <h2>O ponto de partida</h2>
+    <p>Antes de qualquer hipótese, uma leitura direta da matriz de responsabilidades aprovada na Seção 5 do relatório principal: quem controla, de fato, cada recurso capaz de produzir um resultado de pesquisa.</p>
+  </div></div>
+</div>
+
+<section class="mapa">
+  <div class="wrap">
+    <h2>Onde estão as alavancas</h2>
+    <p class="sub">Leitura direta da tabela RACI: quem controla, de fato, cada recurso capaz de produzir um resultado de pesquisa.</p>
+
+    <table class="grid-poder">
+      <thead>
+        <tr>
+          <th scope="col" style="text-align:left">Papel</th>
+          <th scope="col">Pessoas<br>(alocação)</th>
+          <th scope="col">Orçamento<br>do projeto</th>
+          <th scope="col">Tempo<br>(agenda anual)</th>
+          <th scope="col">Prioridade<br>científica</th>
+          <th scope="col">Relação com<br>a cadeia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Líder de Núcleo</th>
+          <td><span class="dot on" role="img" aria-label="comanda"></span></td>
+          <td><span class="dot on" role="img" aria-label="comanda"></span></td>
+          <td><span class="dot on" role="img" aria-label="comanda"></span></td>
+          <td><span class="dot off" role="img" aria-label="não comanda"></span></td>
+          <td><span class="dot off" role="img" aria-label="não comanda"></span></td>
+        </tr>
+        <tr>
+          <th scope="row">Líder Científico</th>
+          <td><span class="dot off" role="img" aria-label="não comanda"></span></td>
+          <td><span class="dot off" role="img" aria-label="não comanda"></span></td>
+          <td><span class="dot off" role="img" aria-label="não comanda"></span></td>
+          <td><span class="dot on" role="img" aria-label="comanda"></span></td>
+          <td><span class="dot off" role="img" aria-label="não comanda"></span></td>
+        </tr>
+        <tr class="row-art">
+          <th scope="row">Articulador de Produto</th>
+          <td><span class="dot off" role="img" aria-label="não comanda"></span></td>
+          <td><span class="dot off" role="img" aria-label="não comanda"></span></td>
+          <td><span class="dot off" role="img" aria-label="não comanda"></span></td>
+          <td><span class="dot off" role="img" aria-label="não comanda"></span></td>
+          <td><span class="dot on" role="img" aria-label="comanda"></span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="legenda">
+      <span>● comanda (Responsável ou Aprova)</span>
+      <span>○ apenas Consultado ou Informado</span>
+    </div>
+
+    <p class="tese">Cinco alavancas. O articulador comanda uma — justamente a única que, sozinha, não produz nenhum resultado. Ele responde pela demanda da cadeia e depende de terceiros para atendê-la.</p>
+  </div>
+</section>
+
+
+<div class="parte-div" id="parte2" style="--cor:var(--urucum)">
+  <div class="wrap"><div class="inner">
+    <span class="rot">Parte II</span>
+    <h2>Nove hipóteses sobre o desenho do modelo</h2>
+    <p>Três blocos causais — poder e recursos, desenho e informação, cultura e governança —, todos derivados da própria matriz RACI. Cada hipótese traz a evidência documental, os sintomas observáveis, um teste falseável e a contramedida caso se confirme.</p>
+  </div></div>
+</div>
+<!-- ============ BLOCO A ============ -->
+<section class="secao" style="--cor:var(--urucum)">
+  <div class="wrap">
+    <div class="bloco-head rv">
+      <span class="bloco-tag" style="background:var(--urucum)">Bloco A</span>
+      <h2>Poder e recursos</h2>
+    </div>
+    <p class="bloco-desc rv">Hipóteses sobre a distância entre o que se cobra do articulador e o que ele pode efetivamente mobilizar.</p>
+
+    <article class="card rv" style="--cor:var(--urucum)">
+      <div class="card-top">
+        <span class="hnum">H1</span>
+        <h3><span>Autoridade</span>Responsabilidade sem alavanca: o articulador responde por um resultado que não pode comandar</h3>
+      </div>
+      <p class="enunciado">A matriz atribui ao Articulador a responsabilidade integral pelas demandas da cadeia produtiva, mas mantém no Líder de Núcleo a decisão sobre quem trabalha, em quê e com qual verba. O articulador negocia sem moeda: cada equipe montada depende de concessão voluntária de outro gestor.</p>
+      <p class="evid">RACI · "Alocação de pesquisadores em projetos" → Líder de Núcleo APROVA / Articulador CONSULTADO<br>RACI · "Gestão financeira do projeto" → Líder de Núcleo RESPONSÁVEL / Articulador INFORMADO</p>
+      <div class="campos">
+        <div class="campo">
+          <h4>Sintomas observáveis</h4>
+          <ul>
+            <li>Equipes só se formam quando há folga no núcleo</li>
+            <li>Agenda por cultura existe no documento, não no cronograma</li>
+            <li>O articulador é percebido como quem pede, não como quem decide</li>
+          </ul>
+        </div>
+        <div class="campo">
+          <h4>Como testar</h4>
+          <p>Levantar os últimos 10 pedidos de alocação feitos por articuladores: taxa de atendimento integral, prazo médio de resposta e número de pedidos que precisaram subir à Chefia.</p>
+        </div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Reservar capacidade: 20% a 30% das horas de cada núcleo pré-comprometidas com a agenda por cultura, negociadas uma vez por ano e não pedido a pedido.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--urucum)">
+      <div class="card-top">
+        <span class="hnum">H2</span>
+        <h3><span>Incentivos</span>A avaliação de desempenho é unilateral, e o pesquisador otimiza para quem dá a nota</h3>
+      </div>
+      <p class="enunciado">Avaliação de desempenho e planejamento de entregas ficam integralmente com o Líder de Núcleo; o Articulador é apenas Consultado. Um pesquisador racional prioriza o eixo vertical — não por má vontade, mas porque é o único eixo que afeta sua carreira. A regra 70/30 citada na Seção 14 é uma proposta, não um sistema em operação.</p>
+      <p class="evid">RACI · "Avaliação de desempenho" → Líder de Núcleo RESPONSÁVEL / Articulador CONSULTADO<br>Seção 14 · métricas matriciais 70% Núcleo + 30% Articulador aparecem como recomendação futura</p>
+      <div class="campos">
+        <div class="campo">
+          <h4>Sintomas observáveis</h4>
+          <ul>
+            <li>Compromissos com o articulador cedem quando entram em conflito com metas do núcleo</li>
+            <li>Nenhum formulário de avaliação contém campo do articulador</li>
+            <li>Participação na agenda por cultura vira trabalho voluntário</li>
+          </ul>
+        </div>
+        <div class="campo">
+          <h4>Como testar</h4>
+          <p>Perguntar a 15 pesquisadores, isoladamente: "quem influencia sua avaliação?". Verificar no instrumento formal se há qualquer registro de parecer do articulador nos últimos dois ciclos.</p>
+        </div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Tornar o parecer do articulador obrigatório e com peso formal declarado no instrumento de avaliação, com prazo próprio no calendário de RH.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--urucum)">
+      <div class="card-top">
+        <span class="hnum">H3</span>
+        <h3><span>Capacidade</span>A função existe, mas ninguém tem tempo alocado para exercê-la</h3>
+      </div>
+      <p class="enunciado">O articulador acumula a função com pesquisa própria, projetos, orientações e comitês. Nenhuma linha da matriz reserva jornada, e a estrutura não prevê apoio administrativo dedicado. Com 5 a 7 articuladores cobrindo 7 culturas e pesquisadores dispersos em 3 núcleos, a função vira sobrecarga marginal — a primeira a ser sacrificada em semana cheia.</p>
+      <p class="evid">Seção 5 · "sem subordinados diretos, mas com autoridade funcional" — sem definição de dedicação, apoio ou desoneração de carga</p>
+      <div class="campos">
+        <div class="campo">
+          <h4>Sintomas observáveis</h4>
+          <ul>
+            <li>Reuniões da agenda por cultura adiadas ou canceladas</li>
+            <li>Atuação reativa: só aparece quando há crise fitossanitária ou pedido externo</li>
+            <li>Ausência de registros, atas e roadmaps por cultura</li>
+          </ul>
+        </div>
+        <div class="campo">
+          <h4>Como testar</h4>
+          <p>Apontamento simples de horas por quatro semanas: quanto tempo cada articulador de fato dedicou à função. Comparar com o mínimo necessário estimado por ele próprio.</p>
+        </div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Formalizar dedicação mínima (referência: 30% da jornada), reduzir carga de projeto na mesma proporção e designar apoio técnico compartilhado entre articuladores.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ BLOCO B ============ -->
+<section class="secao" style="--cor:var(--maracuja)">
+  <div class="wrap">
+    <div class="bloco-head rv">
+      <span class="bloco-tag" style="background:var(--maracuja)">Bloco B</span>
+      <h2>Desenho e informação</h2>
+    </div>
+    <p class="bloco-desc rv">Hipóteses sobre lacunas no próprio desenho do papel e na informação que deveria sustentá-lo.</p>
+
+    <article class="card rv" style="--cor:var(--maracuja)">
+      <div class="card-top">
+        <span class="hnum">H4</span>
+        <h3><span>Informação</span>Não existe medição de esforço por cultura, então não há o que gerenciar nem o que cobrar</h3>
+      </div>
+      <p class="enunciado">O eixo horizontal só se torna real quando alguém consegue responder quanto esforço cada cultura recebeu. Sem apontamento por projeto × cultura, o articulador não consegue demonstrar déficit, negociar prioridade nem prestar contas à cadeia. O próprio relatório classifica o painel matricial como pré-requisito do modelo — e ele ainda não está em operação.</p>
+      <p class="evid">Seção 14 · "Dashboard integrado: alocação por núcleo e por cultura. Pré-requisito para o modelo."<br>Referência internacional citada: sistemas ARIS e AD-421 do USDA/ARS</p>
+      <div class="campos">
+        <div class="campo">
+          <h4>Sintomas observáveis</h4>
+          <ul>
+            <li>Discussões de prioridade decididas por impressão, não por dado</li>
+            <li>Nenhum relatório institucional apresenta resultados por cultura</li>
+            <li>Cadeias produtivas questionam o retorno e não há resposta documentada</li>
+          </ul>
+        </div>
+        <div class="campo">
+          <h4>Como testar</h4>
+          <p>Pergunta-teste à gestão: "quantas horas-pesquisador o mamão consumiu no último semestre?". Se não houver resposta rastreável em 48 horas, a hipótese está confirmada.</p>
+        </div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Implantar apontamento mínimo viável — projeto × cultura × horas — antes de qualquer outra mudança estrutural, com painel trimestral aberto a núcleos e articuladores.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--maracuja)">
+      <div class="card-top">
+        <span class="hnum">H5</span>
+        <h3><span>Demanda</span>A demanda chega como emergência avulsa, nunca como agenda pactuada</h3>
+      </div>
+      <p class="enunciado">A matriz posiciona "demandas esporádicas da cadeia produtiva" como atividade central do articulador. Isso institucionaliza o modo reativo: sem comitês consultivos por cultura em funcionamento e sem roadmap aprovado, a pauta é definida por quem telefona primeiro. Trabalho reativo não constrói carteira, não gera projeto e não sustenta captação.</p>
+      <p class="evid">RACI · o único item em que o Articulador é RESPONSÁVEL sem contraparte é o atendimento a demandas externas — todas de natureza episódica<br>Seção 13 · comitês consultivos por cultura e Advisory Board previstos, não instalados</p>
+      <div class="campos">
+        <div class="campo">
+          <h4>Sintomas observáveis</h4>
+          <ul>
+            <li>Nenhuma cultura possui agenda plurianual escrita e priorizada</li>
+            <li>Articuladores descrevem o trabalho como "apagar incêndio"</li>
+            <li>Projetos submetidos não citam demandas formalizadas pela cadeia</li>
+          </ul>
+        </div>
+        <div class="campo">
+          <h4>Como testar</h4>
+          <p>Solicitar, para cada cultura, o documento de agenda priorizada com data e validação de stakeholders. Contar quantas existem de fato.</p>
+        </div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Instalar comitê consultivo por cadeia com ciclo anual e produzir um roadmap de três anos por cultura, aprovado pela Chefia e usado como critério de alocação.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--maracuja)">
+      <div class="card-top">
+        <span class="hnum">H6</span>
+        <h3><span>Papéis</span>O ponto em que a demanda vira projeto não tem dono</h3>
+      </div>
+      <p class="enunciado">Elaboração de propostas e definição de prioridades científicas são do Líder Científico; alinhamento com a cadeia é do Articulador; aprovação é do Líder de Núcleo. Três responsáveis distintos ao longo de um mesmo funil, e nenhum deles responde pelo resultado final por cultura. Responsabilidade distribuída em excesso produz o mesmo efeito que responsabilidade nenhuma.</p>
+      <p class="evid">RACI · "Elaboração de propostas de projetos" → Líder Científico RESPONSÁVEL / Articulador CONSULTADO<br>RACI · "Alinhamento com demandas da cadeia" → Articulador RESPONSÁVEL / Líder Científico CONSULTADO</p>
+      <div class="campos">
+        <div class="campo">
+          <h4>Sintomas observáveis</h4>
+          <ul>
+            <li>Demandas relevantes que ninguém converteu em proposta</li>
+            <li>Propostas submetidas sem passar pelo articulador da cultura</li>
+            <li>Cada gestor atribui a lacuna a outro papel</li>
+          </ul>
+        </div>
+        <div class="campo">
+          <h4>Como testar</h4>
+          <p>Pedir a cinco gestores, sem consulta entre si, que nomeiem o responsável por transformar uma demanda da cadeia em proposta submetida. Mais de duas respostas diferentes confirmam a hipótese.</p>
+        </div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Definir dono único do funil demanda → proposta por cultura, com o articulador como responsável pelo resultado e o líder científico como executor técnico do mérito.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ BLOCO C ============ -->
+<section class="secao" style="--cor:var(--banana)">
+  <div class="wrap">
+    <div class="bloco-head rv">
+      <span class="bloco-tag" style="background:var(--banana)">Bloco C</span>
+      <h2>Cultura, timing e governança</h2>
+    </div>
+    <p class="bloco-desc rv">Hipóteses sobre condições institucionais que operam mesmo quando o desenho está correto no papel.</p>
+
+    <article class="card rv" style="--cor:var(--banana)">
+      <div class="card-top">
+        <span class="hnum">H7</span>
+        <h3><span>Timing</span>A carteira já estava comprometida quando o eixo por produto foi criado</h3>
+      </div>
+      <p class="enunciado">Projetos em execução, editais já submetidos e convênios vigentes foram desenhados sob a lógica anterior. O articulador herda uma carteira fechada e um orçamento sem folga discricionária: sua janela real de influência só se abre no próximo ciclo de submissão. O modelo pode estar correto e ainda assim parecer inerte por dois ou três anos.</p>
+      <p class="evid">Seção 9 e 15 · captação concentrada em editais e cooperação com ciclos plurianuais; nenhuma reserva interna de recursos vinculada às culturas</p>
+      <div class="campos">
+        <div class="campo">
+          <h4>Sintomas observáveis</h4>
+          <ul>
+            <li>Articuladores relatam que "não há projeto novo para influenciar"</li>
+            <li>Portfólio vigente sem nenhuma marca do eixo por produto</li>
+            <li>Percepção de que o modelo "não pegou", sem evidência de teste real</li>
+          </ul>
+        </div>
+        <div class="campo">
+          <h4>Como testar</h4>
+          <p>Calcular o percentual dos projetos vigentes cujo desenho passou por um articulador. Se for próximo de zero, o modelo ainda não foi submetido a teste.</p>
+        </div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Criar fundo semente interno por cultura, ainda que modesto, e exigir parecer do articulador em toda submissão acima de um valor de corte definido pela Chefia.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--banana)">
+      <div class="card-top">
+        <span class="hnum">H8</span>
+        <h3><span>Legitimidade</span>O perfil foi escolhido por senioridade técnica, não por capacidade de influenciar sem autoridade</h3>
+      </div>
+      <p class="enunciado">Articular em estrutura matricial exige negociação, leitura política, gestão de conflito e comunicação com público externo — competências distintas das que definem um bom pesquisador. Sem designação formal com mandato, sem posse pública pela Chefia e sem capacitação, a função depende do carisma individual de cada ocupante. Onde há liderança natural, funciona; onde não há, desaparece.</p>
+      <p class="evid">Seção 14 · "Treinamento de líderes em gestão compartilhada" listado como necessidade prevista, sem execução registrada</p>
+      <div class="campos">
+        <div class="campo">
+          <h4>Sintomas observáveis</h4>
+          <ul>
+            <li>Desempenho muito desigual entre culturas, sem relação com o tamanho da cadeia</li>
+            <li>Ausência de ato formal de designação e de prazo de mandato</li>
+            <li>Pesquisadores não sabem dizer quem é o articulador de determinada cultura</li>
+          </ul>
+        </div>
+        <div class="campo">
+          <h4>Como testar</h4>
+          <p>Verificar a existência de designação formal com mandato e escopo escrito, e de qualquer capacitação realizada. Em paralelo, testar o reconhecimento do papel com 15 pesquisadores.</p>
+        </div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Designação formal com mandato de dois a três anos, apresentação pública pela Chefia e trilha curta de capacitação em negociação, gestão de portfólio e interlocução com cadeias.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--banana)">
+      <div class="card-top">
+        <span class="hnum">H9</span>
+        <h3><span>Governança</span>Não há foro para resolver o conflito que o próprio modelo cria</h3>
+      </div>
+      <p class="enunciado">Toda matriz produz conflito de prioridade por desenho — essa é a sua função, e é assim que se explicita a escassez. O modelo prevê reunião mensal entre articuladores, líderes de núcleo e TT, além de comitê científico bimestral. Se esses ritos não estão instalados, o conflito não é arbitrado: ou escala para a Chefia caso a caso, ou é resolvido silenciosamente a favor de quem tem a autoridade hierárquica.</p>
+      <p class="evid">Seção 8.3 · reunião mensal Articuladores + Líderes de Núcleo + TT e comitê científico bimestral previstos como pontos de integração críticos</p>
+      <div class="campos">
+        <div class="campo">
+          <h4>Sintomas observáveis</h4>
+          <ul>
+            <li>Chefia consumida por arbitragens operacionais individuais</li>
+            <li>Decisões de prioridade sem registro e sem critério explícito</li>
+            <li>Desgaste pessoal entre gestores e evitação do conflito</li>
+          </ul>
+        </div>
+        <div class="campo">
+          <h4>Como testar</h4>
+          <p>Contar quantas reuniões mensais de integração ocorreram nos últimos 12 meses e quantas produziram decisão registrada em ata.</p>
+        </div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Instalar o rito mensal com pauta fixa de alocação e prioridade, decisões registradas e regra explícita de desempate acionada pela Chefia apenas quando o foro não resolver.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="prio">
+  <div class="wrap">
+    <h2>Ordem de verificação</h2>
+    <p class="intro">Nem toda hipótese custa o mesmo para testar. As três primeiras linhas podem ser verificadas em duas semanas com dados que a Unidade já possui.</p>
+    <div class="tbl-scroll">
+      <table class="prio-tbl">
+        <thead>
+          <tr>
+            <th scope="col">Hipótese</th>
+            <th scope="col">Se confirmada, o efeito sobre o desempenho é</th>
+            <th scope="col">Custo de verificação</th>
+            <th scope="col">Fonte do dado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>H4 · Medição</td><td>Bloqueante — impede gestão de qualquer das demais</td><td><span class="pill p-rapido">2 semanas</span></td><td>Sistemas de projeto e RH</td></tr>
+          <tr><td>H2 · Incentivos</td><td>Determinante do comportamento individual</td><td><span class="pill p-rapido">2 semanas</span></td><td>Instrumento de avaliação</td></tr>
+          <tr><td>H9 · Governança</td><td>Alto — define se o conflito é arbitrado ou abafado</td><td><span class="pill p-rapido">1 semana</span></td><td>Atas e agendas</td></tr>
+          <tr><td>H1 · Autoridade</td><td>Estrutural — origem da maioria dos sintomas</td><td><span class="pill p-medio">4 semanas</span></td><td>Histórico de pedidos de alocação</td></tr>
+          <tr><td>H3 · Capacidade</td><td>Alto — sem tempo, nenhuma correção pega</td><td><span class="pill p-medio">4 semanas</span></td><td>Apontamento de horas</td></tr>
+          <tr><td>H5 · Demanda</td><td>Alto — define se há carteira ou apenas atendimento</td><td><span class="pill p-medio">4 semanas</span></td><td>Documentos de agenda por cultura</td></tr>
+          <tr><td>H6 · Papéis</td><td>Médio — corrigível por norma interna</td><td><span class="pill p-rapido">2 semanas</span></td><td>Entrevistas com gestores</td></tr>
+          <tr><td>H7 · Timing</td><td>Médio — indica que o modelo ainda não foi testado</td><td><span class="pill p-medio">3 semanas</span></td><td>Carteira de projetos vigentes</td></tr>
+          <tr><td>H8 · Legitimidade</td><td>Alto, porém desigual entre culturas</td><td><span class="pill p-alto">6 semanas</span></td><td>Atos de designação e pesquisa interna</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="plano">
+  <div class="wrap">
+    <h2>Sprint de verificação — hipóteses H1 a H9</h2>
+    <p class="intro">Um roteiro de verificação antes de qualquer alteração estrutural. O objetivo do primeiro trimestre é descobrir qual hipótese é verdadeira — não reformar de novo. Este sprint alimenta o roteiro de implantação de 18 meses apresentado ao final da Parte V.</p>
+    <div class="trilha">
+      <div class="marco" style="--cor:var(--urucum)">
+        <div class="q">30 dias</div>
+        <h4>Levantar evidência</h4>
+        <ul>
+          <li>Aplicar os testes de H2, H4, H6 e H9</li>
+          <li>Entrevistar os articuladores em exercício, individualmente</li>
+          <li>Consolidar o histórico de pedidos de alocação</li>
+        </ul>
+      </div>
+      <div class="marco" style="--cor:var(--maracuja)">
+        <div class="q">60 dias</div>
+        <h4>Confirmar e descartar</h4>
+        <ul>
+          <li>Fechar o apontamento de horas de quatro semanas (H3)</li>
+          <li>Mapear a carteira vigente por origem de demanda (H7)</li>
+          <li>Publicar o diagnóstico com hipóteses confirmadas e descartadas</li>
+        </ul>
+      </div>
+      <div class="marco" style="--cor:var(--banana)">
+        <div class="q">90 dias</div>
+        <h4>Corrigir o que foi confirmado</h4>
+        <ul>
+          <li>Instalar o rito mensal de alocação e prioridade</li>
+          <li>Alterar o instrumento de avaliação antes do próximo ciclo</li>
+          <li>Pactuar a reserva de capacidade por núcleo para o ano seguinte</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="parte-div" id="parte3" style="--cor:var(--mare)">
+  <div class="wrap"><div class="inner">
+    <span class="rot">Partes III a V</span>
+    <h2>Implantação, incentivos e as hipóteses de condução</h2>
+    <p>As Partes I e II examinaram o desenho do modelo. As três que seguem examinam duas causas que operam mesmo quando o desenho está correto: a mudança não foi conduzida, e as pessoas não têm razão interior para sustentá-la. A base documental são o Dossiê de Gestão de Mudanças HCMBoK da Unidade e o relatório de Práticas Motivacionais fundamentado em Bergamini.</p>
+  </div></div>
+</div>
+<!-- ===================== PARTE VII ===================== -->
+<section class="secao" id="vii-impl" style="--cor:var(--mare)">
+  <div class="wrap">
+    <p class="kicker rv">Parte III · Implantação</p>
+    <h2 class="tit rv">A reestruturação matricial é uma mudança de poder, não de organograma</h2>
+    <p class="intro rv">O modelo matricial híbrido redistribui autoridade: retira do coordenador de núcleo o monopólio da agenda e cria uma segunda linha de cobrança sobre o pesquisador. Na Avaliação de Impactos Organizacionais do dossiê, três impactos de severidade <strong>Alta</strong> descrevem exatamente esta reestruturação — alterações no nível de autonomia das funções, revisão de estruturas organizacionais e mudanças de status e estruturas de poder. Nenhum deles se resolve com um documento técnico bem escrito.</p>
+
+    <h3 class="sub">7.1 · Os seis impactos organizacionais que esta mudança específica ativa</h3>
+    <div class="tbl-scroll">
+      <table class="t">
+        <thead><tr><th>Impacto (template HCMBoK)</th><th>Severidade</th><th>Stakeholder mais afetado</th><th>Leitura no modelo matricial</th></tr></thead>
+        <tbody>
+          <tr><td>Alterações no nível de autonomia das funções</td><td><span class="sev s-alta">Alta</span></td><td>Coordenadores de Núcleo</td><td>Passam a dividir a decisão de alocação com o Articulador de Produto — perda direta e imediata.</td></tr>
+          <tr><td>Mudanças de status e estruturas de poder</td><td><span class="sev s-alta">Alta</span></td><td>Chefias e Coordenadores</td><td>Surge uma autoridade funcional sem cargo. A hierarquia deixa de explicar sozinha quem decide o quê.</td></tr>
+          <tr><td>Revisão de estruturas organizacionais</td><td><span class="sev s-alta">Alta</span></td><td>Toda a Unidade</td><td>Redesenho dos núcleos temáticos (3 de ~20 pesquisadores) e criação do eixo horizontal.</td></tr>
+          <tr><td>Mudanças comportamentais e culturais</td><td><span class="sev s-alta">Alta</span></td><td>Toda a Unidade</td><td>Exige cooperação entre núcleos — justamente o valor apontado como mais frágil na prática institucional.</td></tr>
+          <tr><td>Fusões, concentrações ou segregações de atividades</td><td><span class="sev s-media">Média</span></td><td>Núcleos de mandioca × fruticultura</td><td>A revisão dos temas dos núcleos recombina equipes historicamente separadas por cultura.</td></tr>
+          <tr><td>Novas competências de gestão necessárias</td><td><span class="sev s-media">Média</span></td><td>Chefias-Adjuntas e Articuladores</td><td>Gestão matricial, negociação e priorização não fazem parte da formação científica de origem.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">7.2 · Os elementos culturais que decidem o sucesso desta implantação</h3>
+    <p class="intro">Dos dez elementos do template de cultura organizacional, seis operam diretamente contra a lógica matricial na Unidade. Ignorá-los é o caminho mais curto para a adesão formal sem adesão real.</p>
+    <div class="tbl-scroll">
+      <table class="t">
+        <thead><tr><th>Elemento cultural</th><th>Como se manifesta aqui</th><th>Efeito sobre a matriz</th><th>Ação de condução</th></tr></thead>
+        <tbody>
+          <tr><td>01 · Crenças e pressupostos</td><td>Resultado técnico comprovado dispensa reforma de gestão</td><td>Subestimação da necessidade de conduzir a mudança; resistência passiva</td><td>Apresentar a matriz como fortalecimento do legado técnico, jamais como correção de uma competência científica reconhecida</td></tr>
+          <tr><td>02 · Valores</td><td>Cooperação e flexibilidade são os valores mais frágeis na prática; mandioca e fruticultura disputam prioridade</td><td>O eixo por produto pode virar arena de disputa em vez de instrumento de integração</td><td>Workshops conjuntos de priorização com as duas linhas desde o primeiro dia — cooperação exercitada, não declarada</td></tr>
+          <tr><td>06 · Tabus</td><td>Questionar publicamente pesquisador sênior ligado ao legado é tão delicado quanto questionar a Chefia</td><td>A resistência não aparece em reunião: aparece como boicote velado</td><td>Canal de escuta confidencial e comunicação extraordinária corpo-a-corpo com esse grupo</td></tr>
+          <tr><td>07 · Normas e formalidades</td><td>Rigor já internalizado em biossegurança, quarentena e curadoria de germoplasma</td><td>Ativo disponível: disciplina de protocolo é cultura existente</td><td>Formalizar a gestão da mudança como protocolo institucional (POP, instrução de trabalho), não como burocracia administrativa</td></tr>
+          <tr><td>08 · Heróis</td><td>Pesquisadores fundadores do melhoramento e do banco de germoplasma como argumento de autoridade</td><td>Qualquer redesenho que pareça desconsiderar o legado gera resistência emocional</td><td>Situar a nova estrutura como continuidade e proteção do patrimônio científico</td></tr>
+          <tr><td>09 · Atitude das lideranças</td><td>Chefias ascendem por trajetória científica, sem formação em gestão de pessoas</td><td>Discurso favorável sem prática consistente — o patrocínio não se sustenta sozinho</td><td>Capacitar formalmente o Comitê de Gestão e as chefias em HCMBoK antes do kick-off</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">7.3 · O ciclo de vida aplicado à implantação do modelo matricial</h3>
+    <p class="intro">As seis fases do HCMBoK, com as macroatividades que importam nesta mudança específica e o produto que cada fase deve gerar.</p>
+
+    <div class="fases">
+      <div class="fase">
+        <div class="n">Fase 1 · Meses 1–3</div>
+        <h4>Iniciação e Planejamento</h4>
+        <p>Chefia-Geral assume publicamente o papel de patrocinador — condição indicada pelo próprio método como perfil ideal (Decisor / Vendedor). Define-se propósito, objetivo e identidade da mudança; mapeiam-se stakeholders e cultura; pactua-se o RACI de operação da matriz; avalia-se a predisposição do clima e planeja-se o kick-off.</p>
+        <p class="prod"><b>Produtos:</b> Plano Estratégico de Gestão de Mudanças da Unidade · Mapa de Stakeholders · Avaliação de Cultura Organizacional · Plano de Ação 5W2H</p>
+      </div>
+      <div class="fase">
+        <div class="n">Fase 2 · Meses 3–5</div>
+        <h4>Aquisição</h4>
+        <p>Trata dos parceiros externos da mudança: capacitação contratada para articuladores e chefias, sistema de apontamento por projeto × cultura, consultoria metodológica. Avalia-se o risco de choque cultural — uma consultoria que trate pesquisador como operador de processo destrói a adesão antes do kick-off. Valida-se o RACI com esses parceiros.</p>
+        <p class="prod"><b>Produtos:</b> Plano de T&amp;D · Alternativas de gestão do conhecimento · Papéis validados com parceiros</p>
+      </div>
+      <div class="fase">
+        <div class="n">Fase 3 · Meses 5–9</div>
+        <h4>Execução</h4>
+        <p>Kick-off presencial com toda a Unidade. Avaliação de impactos organizacionais papel a papel — o que cada grupo ganha e o que perde, dito em voz alta. Gestão da aprendizagem: formação dos articuladores em negociação e priorização, e dos coordenadores de núcleo em gestão compartilhada. Confirmação do futuro de cada função no pós-projeto.</p>
+        <p class="prod"><b>Produtos:</b> Relatório de Impactos Organizacionais · Mapa dos Agentes de Mudança · Indicadores de consolidação definidos</p>
+      </div>
+      <div class="fase">
+        <div class="n">Fase 4 · Meses 9–11</div>
+        <h4>Implantação</h4>
+        <p>Avaliação de prontidão e segurança dos usuários, garantia formal de comprometimento das lideranças, reunião de decisão GO / NO GO e comunicação do resultado. Aqui está o ponto mais frequentemente pulado: sem prontidão medida, a decisão de implantar é um palpite, e o método adverte que uma decisão precipitada que ignore os aspectos humanos pode transformar todo o esforço em fiasco.</p>
+        <p class="prod"><b>Produtos:</b> Painel de indicadores de prontidão · Ata da decisão GO / NO GO · Comunicado formal</p>
+      </div>
+      <div class="fase">
+        <div class="n">Fase 5 · Meses 11–13</div>
+        <h4>Encerramento</h4>
+        <p>Reconhecimento do desempenho das equipes, registro de lições aprendidas, preparação de quem vai treinar os próximos e celebração das conquistas. É a fase em que o desenho dos incentivos passa a ser decisivo — e é onde o HCMBoK precisa ser executado sob a restrição que a Parte IV estabelece.</p>
+        <p class="prod"><b>Produtos:</b> Mapa de lições aprendidas · Rituais de reconhecimento realizados · Multiplicadores preparados</p>
+      </div>
+      <div class="fase">
+        <div class="n">Fase 6 · Mês 13 em diante</div>
+        <h4>Produção (sustentação)</h4>
+        <p>Sustentação contínua da mudança, comunicação e gestão participativa permanentes, e handover da condução ao Comitê Local / CMO. Pesquisa de período pós-produção para confirmar consolidação e identificar ajustes. Sem esta fase, a estrutura antiga volta silenciosamente a ser a estrutura real.</p>
+        <p class="prod"><b>Produtos:</b> Pesquisa pós-produção · Medição contínua dos indicadores · Plano de melhoria contínua</p>
+      </div>
+    </div>
+
+    <div class="curva">
+      <h4>Onde a Unidade provavelmente está na curva de comprometimento</h4>
+      <p class="c">O método trata prontidão como indicador a ser construído e monitorado — nunca como pressuposto. A hipótese H15 (Parte V) sustenta que a implantação atual foi declarada concluída ainda na primeira etapa.</p>
+      <div class="etapas">
+        <div class="et aqui">
+          <div class="num">Etapa 1</div><strong>Conhecimento</strong>
+          <span>Sabe que a mudança existe e o que ela representa. Ler o relatório e ouvir o anúncio produz apenas isto.</span>
+        </div>
+        <div class="et">
+          <div class="num">Etapa 2</div><strong>Aceitação</strong>
+          <span>Reconhece a legitimidade e a necessidade da mudança. Exige responder ao "para quê" de forma convincente.</span>
+        </div>
+        <div class="et">
+          <div class="num">Etapa 3</div><strong>Entendimento</strong>
+          <span>Compreende como a mudança afeta o seu trabalho específico. Exige conversa por papel, não comunicado geral.</span>
+        </div>
+        <div class="et">
+          <div class="num">Etapa 4</div><strong>Comprometimento</strong>
+          <span>Passa a agir ativamente a favor. É a única etapa em que o eixo por produto funciona sem ser empurrado.</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">7.4 · Os riscos já mapeados que se aplicam diretamente a esta mudança</h3>
+    <div class="tbl-scroll">
+      <table class="t">
+        <thead><tr><th>Risco</th><th>Prob. × Impacto</th><th>Por que atinge a matriz em cheio</th><th>Resposta</th></tr></thead>
+        <tbody>
+          <tr><td><span class="cod">R09</span> Rejeição por apego ao modelo de gestão atual</td><td><span class="sev s-alta">Alta × Alto</span></td><td>O modelo atual por núcleos temáticos é confortável e conhecido; a matriz obriga a negociar o que antes se decidia sozinho</td><td>Evitar — monitorar descontentamento por múltiplos canais e agir rapidamente</td></tr>
+          <tr><td><span class="cod">R10</span> Resistência de pesquisadores seniores ligados ao legado</td><td><span class="sev s-alta">Alta × Alto</span></td><td>A recombinação dos núcleos mexe em territórios científicos construídos ao longo de décadas</td><td>Mitigar — comunicação extraordinária corpo-a-corpo e valorização explícita do legado</td></tr>
+          <tr><td><span class="cod">R02</span> Comprometimento dos núcleos técnicos abaixo do necessário</td><td><span class="sev s-media">Média × Alto</span></td><td>Sem os coordenadores de núcleo liberando pessoas, o eixo horizontal não existe na prática</td><td>Mitigar — comunicado formal da Chefia-Geral reconhecendo prioridade do processo</td></tr>
+          <tr><td><span class="cod">R07</span> Participação não efetiva dos núcleos (mandioca × fruticultura)</td><td><span class="sev s-baixa">Baixa × Médio</span></td><td>A disputa histórica entre as duas linhas pode capturar o eixo por produto</td><td>Mitigar — reconhecimento formal do engajamento e comunicação mensal de status</td></tr>
+          <tr><td><span class="cod">R03</span> Indisponibilidade de candidatos a Agentes de Mudança</td><td><span class="sev s-alta">Alta × Médio</span></td><td>Quadro estável e envelhecido, com baixa renovação; a função de articulador enfrenta o mesmo gargalo</td><td>Mitigar — identificação via canais internos e apoio dos gestores locais</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box" style="--cor:var(--mare)">
+      <h4>Dois RACI diferentes, frequentemente confundidos</h4>
+      <p>O RACI da Seção 5 do relatório principal define <strong>quem opera a matriz</strong> depois de implantada — Líder de Núcleo, Articulador, Líder Científico. O RACI do dossiê de mudanças define <strong>quem conduz a implantação</strong> — Chefia-Geral como Aprovadora, Gestor de Mudanças como Responsável pela execução, Chefias-Adjuntas consultadas.</p>
+      <p>São instrumentos distintos e ambos são necessários. Confundi-los produz o erro mais comum em reestruturações: publicar o RACI de operação e presumir que a implantação está coberta. Não está — falta o responsável por conduzir a travessia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARTE VIII ===================== -->
+<section class="secao" id="parte4" style="--cor:var(--acerola)">
+  <div class="wrap">
+    <p class="kicker rv" style="color:var(--acerola)">Parte IV · Incentivos</p>
+    <h2 class="tit rv">O incentivo certo para esta mudança é o que não destrói a motivação que já existe</h2>
+    <p class="intro rv">Uma Unidade com 60 pesquisadores e 40 projetos de PD&amp;I concentra trabalho de alta complexidade cognitiva e forte motivação intrínseca de origem: a maior parte chegou à carreira científica por vocação, não por incentivo salarial. Introduzir condicionamento onde já existe motivação é regressivo. A pergunta de gestão nesta implantação não é como motivar as pessoas a aderirem ao modelo matricial — é como não desmotivá-las durante a travessia.</p>
+
+    <div class="cit">
+      A grande preocupação não deve ser aquela que visa buscar algum recurso que possa motivar as pessoas no trabalho. Dirigir pessoas motivadas significa orientar-se, principalmente, na busca de estratégias capazes de evitar a desmotivação daqueles que já chegaram à empresa motivados.
+      <cite>Cecília W. Bergamini · Psicodinâmica da Vida Organizacional</cite>
+    </div>
+
+    <h3 class="sub">8.1 · O que não fazer para acelerar a adesão à matriz</h3>
+    <p class="intro">Toda reestruturação gera a tentação de comprar adesão. Os quatro efeitos colaterais previsíveis da premiação por desempenho se aplicam integralmente a uma gratificação criada para a função de articulador ou a um bônus por captação de recursos.</p>
+    <div class="tbl-scroll">
+      <table class="t">
+        <thead><tr><th>Efeito colateral</th><th>Como apareceria nesta implantação</th></tr></thead>
+        <tbody>
+          <tr><td>Transitoriedade</td><td>A gratificação de função anima o primeiro semestre e deixa de produzir efeito por volta do segundo ou terceiro ciclo. Para manter o mesmo resultado, o valor precisaria crescer indefinidamente.</td></tr>
+          <tr><td>Direito adquirido</td><td>O que nasceu como reconhecimento pelo encargo extra passa a ser lido como parte da remuneração do cargo. Rever o valor deixa de ser ajuste e passa a ser percebido como punição.</td></tr>
+          <tr><td>Quebra de continuidade</td><td>Encerrar uma gratificação de articulador gera mais desconfiança do que jamais tê-la criado — inclusive entre quem nunca a recebeu.</td></tr>
+          <tr><td>Injustiça e inequidade</td><td>Por que a cultura X tem articulador gratificado e a cultura Y não? Critérios de premiação nunca são objetivos o bastante, e a reclamação resultante é de difícil solução.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">8.2 · O que funciona: autonomia percebida e competência percebida</h3>
+    <p class="intro">A motivação intrínseca é uma tendência natural, mas depende do ambiente social para se sustentar, e dois fatores decidem se ela floresce ou desaparece. Ambos são inteiramente controláveis pela gestão da Unidade — e ambos são postos em risco por uma implantação matricial mal conduzida.</p>
+    <div class="tbl-scroll">
+      <table class="t">
+        <thead><tr><th>Fator</th><th>O que a matriz ameaça</th><th>Como preservar durante a implantação</th></tr></thead>
+        <tbody>
+          <tr><td>Autonomia percebida</td><td>Duplo reporte, apontamento de horas e prazos impostos pelo eixo horizontal são lidos como vigilância sobre o método de trabalho</td><td>Comunicar o porquê de cada exigência nova; deixar o pesquisador participar da definição dos próprios objetivos dentro do projeto; preservar liberdade de método científico</td></tr>
+          <tr><td>Competência percebida</td><td>A reestruturação sugere, implicitamente, que o arranjo anterior estava errado — e quem o construiu, junto</td><td>Reconhecimento verbal específico e próximo do fato; feedback que reforça o domínio técnico já demonstrado; situar a mudança como continuidade do legado</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box" style="--cor:var(--acerola)">
+      <h4>Deslocar as exigências da matriz para a regulação identificada</h4>
+      <p>Prazos de projeto, prestação de contas e apontamento de esforço são exigências externas que não vão desaparecer. O objetivo realista não é eliminá-las, e sim movê-las ao longo do continuum da autodeterminação — de <strong>regulação externa</strong> ("preencho porque a coordenação exige") para <strong>regulação identificada</strong> ("registro meu esforço por cultura porque reconheço que é isso que permite defender a agenda do mamão").</p>
+      <p>Na prática, isso significa três coisas na comunicação da mudança: explicar o porquê de cada nova exigência, reconhecer explicitamente a perspectiva de quem vai cumpri-la, e eliminar linguagem de ameaça dos comunicados. É a diferença entre um sistema que o pesquisador alimenta e um sistema que o pesquisador contorna.</p>
+    </div>
+
+    <h3 class="sub">8.3 · Os quatro estilos de comportamento motivacional aplicados aos papéis da matriz</h3>
+    <p class="intro">Os estilos estão presentes em proporções variáveis em cada pessoa — não são caixas. Mas as funções do modelo matricial exigem orientações diferentes, e ignorar isso na designação produz sofrimento de um lado e função vazia do outro.</p>
+    <div class="estilos">
+      <div class="est">
+        <h4>Participar</h4>
+        <div class="frase">"Preciso da sua ajuda"</div>
+        <div class="lab">Papel com maior afinidade</div>
+        <p>Líder Científico e mentoria em núcleo. Orientação para pessoas e para o desenvolvimento do outro.</p>
+        <div class="lab">Fator de satisfação a oferecer</div>
+        <p>Corresponsabilidade real em projetos, comitês de revisão de protocolo com rodízio, mentoria científica cruzada.</p>
+      </div>
+      <div class="est">
+        <h4>Agir</h4>
+        <div class="frase">"Sei que você é capaz"</div>
+        <div class="lab">Papel com maior afinidade</div>
+        <p>Articulador de Produto e liderança de projetos aplicados. Orientação para desafio, resultado e mudança.</p>
+        <div class="lab">Fator de satisfação a oferecer</div>
+        <p>Desafios técnicos reais como eixo motivador e não como cobrança; autonomia de método; resposta rápida da chefia a propostas.</p>
+      </div>
+      <div class="est">
+        <h4>Manter</h4>
+        <div class="frase">"Desenvolva isso com cuidado"</div>
+        <div class="lab">Papel com maior afinidade</div>
+        <p>Curadoria de germoplasma, ensaios de longa duração, laboratórios. Orientação para segurança e precisão.</p>
+        <div class="lab">Fator de satisfação a oferecer</div>
+        <p>Reconhecimento público da precisão técnica; atualização contínua; evitar reorganizações abruptas de rotina sem consulta prévia.</p>
+      </div>
+      <div class="est">
+        <h4>Conciliar</h4>
+        <div class="frase">"Venda essa ideia para mim"</div>
+        <div class="lab">Papel com maior afinidade</div>
+        <p>Articulador de Produto e interface com cadeias produtivas. Orientação para negociação e contato social.</p>
+        <div class="lab">Fator de satisfação a oferecer</div>
+        <p>Protagonismo na articulação com parceiros externos e em eventos de extensão — como fator de satisfação, nunca como obrigação atribuída.</p>
+      </div>
+    </div>
+
+    <div class="box" style="--cor:var(--folha)">
+      <h4>A consequência prática para a escolha dos articuladores</h4>
+      <p>A função de Articulador de Produto combina <strong>Agir</strong> (desafio, resultado, tolerância à mudança) com <strong>Conciliar</strong> (negociação, contato, articulação externa). É a combinação mais distante do estilo <strong>Manter</strong> — que é justamente o mais valorizado em boa parte do trabalho científico de precisão da Unidade, e o mais frequente entre quem sustenta ensaios longos e bancos de germoplasma.</p>
+      <p>Designar por senioridade técnica, sem considerar orientação motivacional, tende a colocar na função uma pessoa competente que vai sofrer nela e evitá-la. Isso não é falta de engajamento: é incompatibilidade entre a fonte de satisfação da pessoa e o que a função oferece.</p>
+    </div>
+
+    <h3 class="sub">8.4 · Como executar o reconhecimento previsto na Fase 5 sem cair no condicionamento</h3>
+    <p class="intro">O ciclo de vida do HCMBoK prevê explicitamente reconhecimento de desempenho e celebração de conquistas no encerramento. O referencial de Bergamini não contradiz isso — contradiz apenas uma forma específica de fazê-lo.</p>
+    <div class="tbl-scroll">
+      <table class="t">
+        <thead><tr><th>Macroatividade da Fase 5</th><th>Execução recomendada</th><th>Execução a evitar</th></tr></thead>
+        <tbody>
+          <tr><td>Reconhecimento de desempenho da equipe</td><td>Reconhecimento verbal e institucional específico, próximo do fato e nominal: o avanço concreto que aquela equipe produziu na agenda de uma cultura</td><td>Bônus financeiro, ranking entre culturas ou entre articuladores, premiação comparativa</td></tr>
+          <tr><td>Celebração das conquistas e metas atingidas</td><td>Anunciar marcos da mudança em rituais que a Unidade já reconhece como seus — Dia de Portas Abertas, cursos técnicos, eventos de campo</td><td>Evento criado do zero, desconectado do calendário simbólico existente</td></tr>
+          <tr><td>Registro de lições aprendidas</td><td>Sessão conduzida como protocolo técnico, com o mesmo rigor de um relatório experimental — dialoga com a cultura de disciplina já internalizada</td><td>Formulário administrativo de preenchimento obrigatório sem devolutiva</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TENSÃO ===================== -->
+<section class="secao" id="tensao" style="--cor:var(--banana)">
+  <div class="wrap">
+    <div class="box" style="--cor:var(--banana);background:var(--mata);color:var(--polpa);border-color:rgba(255,255,255,.15)">
+      <h4 style="color:#F2B705">Uma tensão real entre os dois referenciais — e como resolvê-la</h4>
+      <p style="color:#D3E3D6">A hipótese H4, na Parte II deste relatório, conclui que sem apontamento de esforço por cultura não há gestão matricial possível. A Parte IV acaba de mostrar que ambientes controladores — vigilância sobre o método de trabalho, prazos impostos sem explicação — corroem exatamente a motivação intrínseca de que a matriz depende. As duas coisas são verdadeiras ao mesmo tempo.</p>
+      <p style="color:#D3E3D6">A saída não é escolher entre medir e preservar. É separar duas funções que costumam ser confundidas no mesmo sistema:</p>
+      <ul style="color:#D3E3D6">
+        <li><strong style="color:#fff">Instrumento de transparência e negociação:</strong> o apontamento existe para que o articulador possa defender a agenda de uma cultura e para que o coordenador possa mostrar a carga real da sua equipe. Serve à decisão coletiva de prioridade.</li>
+        <li><strong style="color:#fff">Instrumento de avaliação individual:</strong> o apontamento alimenta a nota do pesquisador. Serve à cobrança.</li>
+      </ul>
+      <p style="color:#D3E3D6">O primeiro uso é compatível com autonomia percebida; o segundo a destrói. A recomendação é declarar formalmente, na implantação, que o painel matricial não será usado na avaliação individual de desempenho — e desenhá-lo com participação de quem vai alimentá-lo, aplicando a macroatividade recorrente de estímulo ao processo participativo de decisão.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARTE IX ===================== -->
+<section class="secao" id="parte5" style="--cor:var(--mare)">
+  <div class="wrap">
+    <p class="kicker rv" style="color:var(--mare)">Parte V · Novas hipóteses</p>
+    <h2 class="tit rv">Doze hipóteses adicionais, agora sobre condução da mudança e motivação</h2>
+    <p class="intro rv">As hipóteses H1 a H9, na Parte II, examinaram o desenho do modelo — autoridade, incentivos, medição, papéis. As que seguem examinam duas causas que operam mesmo quando o desenho está correto: a mudança não foi conduzida, e as pessoas não têm razão interior para sustentá-la. Todas continuam sendo hipóteses a testar, não conclusões.</p>
+
+    <div class="bloco-head rv">
+      <span class="bloco-tag" style="background:var(--mare)">Bloco D</span>
+      <h2 class="tit" style="font-size:clamp(1.4rem,3vw,1.9rem);margin:0">Condução da mudança</h2>
+    </div>
+    <p class="intro rv">Sete hipóteses ancoradas no ciclo de vida, nos artefatos e nos riscos já mapeados no dossiê de gestão de mudanças da Unidade.</p>
+
+    <article class="card rv" style="--cor:var(--mare)">
+      <div class="card-top"><span class="hnum">H10</span>
+        <h3><span>Patrocínio</span>A mudança não tem patrocinador declarado, e por isso não tem prioridade real</h3></div>
+      <p class="enunciado">A implantação do modelo matricial foi tratada como assunto técnico de planejamento, não como decisão institucional assumida publicamente pela Chefia-Geral. O método é explícito ao apontar o patrocinador com perfil Decisor e Vendedor como condição essencial de viabilidade — e a primeira recomendação do dossiê da Unidade é justamente formalizar esse patrocínio.</p>
+      <p class="evid">Dossiê HCMBoK · Recomendação 01 — garantir que a Chefia-Geral assuma publicamente o papel de patrocinador, condição indicada pelo método como ideal<br>Mapa de Stakeholders · Chefia-Geral classificada como Decisor / Vendedor</p>
+      <div class="campos">
+        <div class="campo"><h4>Sintomas observáveis</h4><ul>
+          <li>Ninguém identifica um dono institucional da mudança</li>
+          <li>O assunto não aparece nas falas da Chefia em eventos internos</li>
+          <li>Conflitos de alocação não têm a quem escalar</li></ul></div>
+        <div class="campo"><h4>Como testar</h4><p>Verificar se existe ato formal designando patrocinador e Gestor de Mudanças, e contar quantas comunicações institucionais sobre o modelo partiram diretamente da Chefia-Geral nos últimos 12 meses.</p></div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Formalizar o patrocínio por ato da Chefia-Geral e instalar o Comitê Local de Gestão de Mudanças com Gestor de Mudanças designado, ainda que em regime parcial.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--mare)">
+      <div class="card-top"><span class="hnum">H11</span>
+        <h3><span>Sequência</span>Mudou-se a estrutura antes de diagnosticar a cultura</h3></div>
+      <p class="enunciado">O modelo matricial foi desenhado a partir de benchmarking internacional e de análise de dimensionamento — instrumentos técnicos legítimos, porém insuficientes. A segunda recomendação do dossiê é tratar os dez elementos culturais como pré-requisito de diagnóstico antes de qualquer redesenho de estrutura ou de processos. Se essa avaliação não foi feita, a estrutura nova foi instalada sobre um terreno não examinado.</p>
+      <p class="evid">Dossiê HCMBoK · Recomendação 02 — priorizar a cultura antes da estrutura<br>Seção 05 · dez elementos culturais como artefato obrigatório da Fase 1</p>
+      <div class="campos">
+        <div class="campo"><h4>Sintomas observáveis</h4><ul>
+          <li>O modelo é tecnicamente irretocável e praticamente inerte</li>
+          <li>Explicações do fracasso recorrem a "resistência das pessoas"</li>
+          <li>Nenhum artefato de cultura foi produzido</li></ul></div>
+        <div class="campo"><h4>Como testar</h4><p>Solicitar a Avaliação de Cultura Organizacional referente à reestruturação. Se não existir, a hipótese está confirmada por ausência de documento.</p></div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Executar a avaliação dos dez elementos culturais retroativamente e usá-la para redesenhar a comunicação e a condução, sem alterar o desenho técnico do modelo.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--mare)">
+      <div class="card-top"><span class="hnum">H12</span>
+        <h3><span>Resistência</span>A camada intermediária concorda em público e resiste na operação</h3></div>
+      <p class="enunciado">O mapa de stakeholders classifica os coordenadores de núcleo como boicotadores velados: formadores de opinião cuja adesão pública tende a mascarar resistência operacional. É exatamente o comportamento que produziria os sintomas de H1 — reuniões cordiais, concordância declarada e nenhuma liberação efetiva de pesquisadores. A resistência não está no discurso; está no calendário.</p>
+      <p class="evid">Mapa de Stakeholders · Coordenadores de Núcleos — Influenciador direto / Boicotador velado: a adesão pública tende a mascarar resistência operacional<br>Risco R02 · comprometimento dos núcleos técnicos abaixo do necessário — Média × Alto</p>
+      <div class="campos">
+        <div class="campo"><h4>Sintomas observáveis</h4><ul>
+          <li>Nenhuma objeção formal registrada em ata, e nenhuma entrega efetiva</li>
+          <li>Pedidos do articulador respondidos com adiamento, não com recusa</li>
+          <li>Prioridade do núcleo sempre "coincide" com o que já estava planejado</li></ul></div>
+        <div class="campo"><h4>Como testar</h4><p>Comparar a adesão declarada em reunião com a liberação efetiva de horas. Divergência sistemática entre discurso e alocação confirma a hipótese.</p></div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Comunicação extraordinária corpo-a-corpo com esse grupo específico e canal de escuta confidencial — a resistência velada não se resolve em fórum coletivo.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--mare)">
+      <div class="card-top"><span class="hnum">H13</span>
+        <h3><span>Legado</span>A resistência sênior é emocional e não tem onde se manifestar</h3></div>
+      <p class="enunciado">Questionar publicamente decisões de pesquisadores seniores ligados ao legado do melhoramento genético é tabu na Unidade — tão ou mais delicado que questionar a Chefia. Combinado ao peso dos heróis fundadores, isso produz um padrão previsível: iniciativas que pareçam desconsiderar o legado geram resistência emocional que nunca aparece em fórum formal. A recombinação dos núcleos temáticos mexe diretamente em territórios científicos construídos ao longo de décadas.</p>
+      <p class="evid">Elemento cultural 06 · Tabus — a resistência tende a se manifestar apenas como boicote velado<br>Elemento cultural 08 · Heróis — iniciativas que pareçam desconsiderar o legado geram resistência emocional<br>Risco R10 · Alta × Alto</p>
+      <div class="campos">
+        <div class="campo"><h4>Sintomas observáveis</h4><ul>
+          <li>Argumentos técnicos usados para defender arranjos que são, de fato, territoriais</li>
+          <li>Silêncio em reunião seguido de articulação informal contrária</li>
+          <li>Invocação frequente da história da Unidade nas discussões de estrutura</li></ul></div>
+        <div class="campo"><h4>Como testar</h4><p>Escuta confidencial individual com os pesquisadores de carreira mais longa afetados pela recombinação de núcleos, conduzida fora da linha hierárquica.</p></div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Reposicionar o discurso da mudança como continuidade e proteção do patrimônio científico, e abrir canal de escuta confidencial permanente. Empoderar, não substituir.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--mare)">
+      <div class="card-top"><span class="hnum">H14</span>
+        <h3><span>Disputa interna</span>O eixo por produto foi capturado pela competição entre mandioca e fruticultura</h3></div>
+      <p class="enunciado">A convivência de duas comunidades técnicas com agendas, redes de parceiros e prestígio histórico distintos é apontada no dossiê como fator específico da Unidade, com risco de competição interna por prioridade em qualquer processo de mudança. Cooperação e flexibilidade são, na prática institucional, os valores mais frágeis. Nesse ambiente, o articulador deixa de ser integrador e passa a ser lido como representante de uma facção disputando recursos.</p>
+      <p class="evid">Contexto da Unidade · Fator 02 — duas cadeias com risco de competição interna por prioridade<br>Elemento cultural 02 · Valores — cooperação e flexibilidade como os mais problemáticos na prática<br>Risco R07 · participação não efetiva dos núcleos (mandioca × fruticultura)</p>
+      <div class="campos">
+        <div class="campo"><h4>Sintomas observáveis</h4><ul>
+          <li>Discussões de prioridade convertidas em disputa de orçamento entre linhas</li>
+          <li>Articulador percebido como advogado da sua cultura, não da agenda da Unidade</li>
+          <li>Pesquisadores evitam se envolver em agenda de cultura "do outro lado"</li></ul></div>
+        <div class="campo"><h4>Como testar</h4><p>Verificar se algum projeto ou agenda produzida pelo eixo horizontal cruzou efetivamente as duas linhas. Ausência total de cruzamento confirma a captura.</p></div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Workshops conjuntos de priorização reunindo as lideranças das duas linhas desde o início do ciclo, para que a cooperação seja exercitada e não apenas declarada.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--mare)">
+      <div class="card-top"><span class="hnum">H15</span>
+        <h3><span>Prontidão</span>A implantação foi declarada concluída na etapa de conhecimento</h3></div>
+      <p class="enunciado">A curva de comprometimento tem quatro etapas: conhecimento, aceitação, entendimento e comprometimento. Publicar o relatório e anunciar o modelo produz apenas a primeira. Se não houve medição de prontidão, reunião de decisão GO / NO GO nem comunicação formal do resultado, a Unidade nunca saiu da etapa 1 — e a percepção de que "o modelo não funciona" está avaliando algo que ainda não foi implantado.</p>
+      <p class="evid">Seção 07 · prontidão é indicador a ser construído e monitorado, não pressuposto — decisão precipitada que ignore os aspectos humanos pode levar o esforço ao fiasco<br>Fase 4 · macroatividades de prontidão, comprometimento das lideranças e decisão GO / NO GO</p>
+      <div class="campos">
+        <div class="campo"><h4>Sintomas observáveis</h4><ul>
+          <li>Não existe data em que o modelo "entrou em produção"</li>
+          <li>Nenhum questionário de prontidão foi aplicado</li>
+          <li>Parte da Unidade ainda descreve o modelo como proposta</li></ul></div>
+        <div class="campo"><h4>Como testar</h4><p>Aplicar o questionário de prontidão a chefias, coordenadores, pesquisadores e técnicos, e posicionar cada grupo na curva de comprometimento. O resultado é a linha de base.</p></div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Recomeçar formalmente pela Fase 1, com marcos declarados e decisão GO / NO GO explícita — em vez de tentar corrigir uma implantação que tecnicamente ainda não ocorreu.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--mare)">
+      <div class="card-top"><span class="hnum">H16</span>
+        <h3><span>Preparo</span>Não houve capacitação prévia das lideranças nem agentes multiplicadores</h3></div>
+      <p class="enunciado">As chefias da Unidade ascendem por trajetória científica, não por formação em gestão de pessoas ou de mudanças — condição que o dossiê classifica como risco de discurso favorável sem prática consistente. O plano de T&amp;D define como prioridade alta a capacitação do Comitê e das chefias em fundamentos de gestão de mudanças, e a formação de Agentes de Mudança entre bolsistas, estagiários e servidores mais recentes. Sem essas duas frentes, pediu-se comportamento novo sem ensinar como.</p>
+      <p class="evid">Elemento cultural 09 · Atitude das lideranças — capacitar formalmente o Comitê em HCMBoK antes do kick-off<br>Seção 11 · formação de Agentes de Mudança — prioridade Alta<br>Risco R03 · indisponibilidade de candidatos a Agentes de Mudança — Alta × Médio</p>
+      <div class="campos">
+        <div class="campo"><h4>Sintomas observáveis</h4><ul>
+          <li>Nenhuma capacitação registrada antes do anúncio do modelo</li>
+          <li>Não há multiplicadores identificados na Unidade</li>
+          <li>Gestores reproduzem o vocabulário do modelo sem alterar a prática</li></ul></div>
+        <div class="campo"><h4>Como testar</h4><p>Levantar os registros de capacitação em gestão de mudanças e liderança nos 24 meses anteriores ao anúncio, e verificar se existe mapa de Agentes de Mudança.</p></div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Executar o plano de T&amp;D segmentado por tempo de casa, com capacitação presencial das chefias e formação de multiplicadores entre os colaboradores mais recentes.</p></div>
+    </article>
+
+    <div class="bloco-head rv" style="margin-top:56px">
+      <span class="bloco-tag" style="background:var(--acerola)">Bloco E</span>
+      <h2 class="tit" style="font-size:clamp(1.4rem,3vw,1.9rem);margin:0">Motivação</h2>
+    </div>
+    <p class="intro rv">Cinco hipóteses ancoradas na psicodinâmica motivacional: por que uma pessoa competente e disponível ainda assim não investe energia na função.</p>
+
+    <article class="card rv" style="--cor:var(--acerola)">
+      <div class="card-top"><span class="hnum">H17</span>
+        <h3><span>Fator de satisfação</span>A função de articulador oferece custo alto e nenhuma fonte de satisfação compatível</h3></div>
+      <p class="enunciado">A motivação nasce de necessidades interiores — autorrealização, autodesenvolvimento, sentido do trabalho — e a gestão só pode identificar essas necessidades e oferecer fatores de satisfação compatíveis com elas. A função de Articulador de Produto, como está desenhada, entrega o oposto: mais trabalho, mais conflito, mais exposição, nenhuma autoridade e nenhum ganho em autonomia ou em reconhecimento científico. Não há, do ponto de vista da psicodinâmica, razão interior para investir nela.</p>
+      <p class="evid">Fundamentos · a motivação nasce de necessidades interiores; a gestão identifica essas necessidades e oferece fatores de satisfação compatíveis, sem prometer nem punir</p>
+      <div class="campos">
+        <div class="campo"><h4>Sintomas observáveis</h4><ul>
+          <li>Ninguém se candidata à função; ela é atribuída</li>
+          <li>Quem exerce descreve a função como encargo, não como oportunidade</li>
+          <li>Rotatividade alta ou abandono silencioso do papel</li></ul></div>
+        <div class="campo"><h4>Como testar</h4><p>Perguntar diretamente a cada articulador o que ele ganha, para si, ao exercer a função. Ausência de resposta espontânea e concreta confirma a hipótese.</p></div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Construir a função em torno de fatores de satisfação reais — protagonismo na interlocução externa, autonomia sobre uma agenda própria, visibilidade científica da cultura articulada — antes de discutir qualquer compensação.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--acerola)">
+      <div class="card-top"><span class="hnum">H18</span>
+        <h3><span>Condicionamento</span>Onde houve incentivo, ele produziu movimento e não motivação</h3></div>
+      <p class="enunciado">Se a adesão ao modelo foi estimulada por gratificação de função, pontuação em avaliação ou promessa de vantagem futura, o que se obteve foi condicionamento: reação intensa no início, dissolvida em poucos ciclos, com o benefício convertido em direito adquirido. Retirado o estímulo externo, o comportamento desaparece — porque nunca teve energia própria.</p>
+      <p class="evid">Fundamentos · o condicionamento gera reação imediata positiva e de curta duração; em poucos ciclos o prêmio vira direito adquirido e sua ausência é sentida como punição<br>Quatro efeitos colaterais · transitoriedade, direito adquirido, quebra de continuidade, injustiça</p>
+      <div class="campos">
+        <div class="campo"><h4>Sintomas observáveis</h4><ul>
+          <li>Engajamento decrescente após os primeiros ciclos</li>
+          <li>Discussão sobre o modelo migra para discussão sobre a compensação</li>
+          <li>Sensação de injustiça entre culturas contempladas e não contempladas</li></ul></div>
+        <div class="campo"><h4>Como testar</h4><p>Mapear todos os incentivos extrínsecos associados à função e traçar a curva de engajamento por ciclo desde a criação de cada um.</p></div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Não ampliar o incentivo. Substituir gradualmente por reconhecimento específico e próximo do fato, ciente de que interromper um programa de premiação gera mais insatisfação do que nunca tê-lo criado — a transição precisa ser desenhada, não anunciada.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--acerola)">
+      <div class="card-top"><span class="hnum">H19</span>
+        <h3><span>Autonomia</span>A matriz aumentou o controle percebido e corroeu a motivação já existente</h3></div>
+      <p class="enunciado">Duplo reporte, apontamento de horas por cultura, prazos vindos de duas direções e prestação de contas ampliada compõem, do ponto de vista do pesquisador, um ambiente mais controlador do que o anterior. Ambientes controladores corroem a motivação intrínseca; a ênfase excessiva em regulação externa faz evaporar a motivação que já existia. O efeito é perverso: a matriz reduz o engajamento exatamente onde mais depende dele.</p>
+      <p class="evid">Autonomia percebida · ambientes que usam ameaças, prazos rígidos e vigilância corroem a motivação intrínseca<br>Fundamentos · a ênfase excessiva em motivação extrínseca faz evaporar a motivação intrínseca já existente</p>
+      <div class="campos">
+        <div class="campo"><h4>Sintomas observáveis</h4><ul>
+          <li>O novo sistema é preenchido no limite do exigido, sem uso próprio</li>
+          <li>Queixas sobre burocratização crescente da pesquisa</li>
+          <li>Redução do envolvimento voluntário em atividades não obrigatórias</li></ul></div>
+        <div class="campo"><h4>Como testar</h4><p>Perguntar a pesquisadores se o painel matricial os ajuda ou apenas os fiscaliza, e verificar se alguém fora da gestão já consultou o painel por iniciativa própria.</p></div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Declarar formalmente que o painel não alimenta avaliação individual, explicar o porquê de cada exigência e envolver os usuários no desenho — deslocando a exigência de regulação externa para regulação identificada.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--acerola)">
+      <div class="card-top"><span class="hnum">H20</span>
+        <h3><span>Perfil</span>Colocou-se na articulação um estilo motivacional incompatível com a função</h3></div>
+      <p class="enunciado">Articular exige orientação para desafio e resultado combinada a orientação para negociação e contato — a combinação de <em>Agir</em> com <em>Conciliar</em>. Se a designação priorizou senioridade técnica e domínio de processo, é provável que tenha recaído sobre perfis de orientação <em>Manter</em>, cuja fonte de satisfação está na precisão, na previsibilidade e no cuidado de longo prazo. A pessoa não é inadequada: a função é que não oferece nada do que a energiza.</p>
+      <p class="evid">Quatro estilos · Agir — desafio, autonomia, resultado; Conciliar — negociação, articulação externa, protagonismo em eventos; Manter — precisão técnica, previsibilidade, aversão a reorganizações abruptas</p>
+      <div class="campos">
+        <div class="campo"><h4>Sintomas observáveis</h4><ul>
+          <li>Articulador excelente em organizar e fraco em mobilizar</li>
+          <li>Desconforto declarado com exposição externa e com conflito</li>
+          <li>Desempenho muito desigual entre culturas, sem relação com o tamanho da cadeia</li></ul></div>
+        <div class="campo"><h4>Como testar</h4><p>Mapear a orientação motivacional predominante de cada articulador em exercício e comparar com o perfil que a função exige.</p></div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Redesignar considerando orientação motivacional, e realocar quem tem perfil de manutenção para funções onde essa orientação é um ativo — curadoria, ensaios longos, protocolos.</p></div>
+    </article>
+
+    <article class="card rv" style="--cor:var(--acerola)">
+      <div class="card-top"><span class="hnum">H21</span>
+        <h3><span>Sentido</span>A mudança foi apresentada como correção de rota, não como continuidade do legado</h3></div>
+      <p class="enunciado">Se a reestruturação foi comunicada com a lógica do diagnóstico — sobreposição entre núcleos, escopo amplo demais, desalinhamento com o benchmarking —, ela diz implicitamente que o arranjo anterior estava errado, e junto com ele quem o construiu. Isso ataca a competência percebida e ativa a resistência emocional ligada aos heróis da Unidade. Sem um "para quê" que faça sentido para quem vai executar, não há motivação intrínseca a ser mobilizada.</p>
+      <p class="evid">Competência percebida · críticas que atacam a pessoa em vez do resultado corroem a motivação intrínseca<br>Elemento cultural 01 · comunicar a mudança associando-a ao fortalecimento do legado técnico — empoderar, não substituir</p>
+      <div class="campos">
+        <div class="campo"><h4>Sintomas observáveis</h4><ul>
+          <li>Ninguém sabe responder, em uma frase, para que serve o modelo matricial</li>
+          <li>A justificativa mais citada é "veio do benchmarking"</li>
+          <li>Pesquisadores seniores leem a mudança como desautorização</li></ul></div>
+        <div class="campo"><h4>Como testar</h4><p>Pedir a dez pessoas de diferentes níveis que expliquem, em uma frase e sem consultar o documento, para que serve a mudança. Respostas divergentes ou ausentes confirmam a hipótese.</p></div>
+      </div>
+      <div class="fix"><span class="fix-lab">Se confirmada</span><p>Reescrever a narrativa da mudança em torno do propósito e da identidade — macroatividade da Fase 1 — situando a matriz como forma de proteger e ampliar o alcance do patrimônio científico já construído.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== ROTEIRO ===================== -->
+<section class="roteiro" id="roteiro">
+  <div class="wrap">
+    <h2 class="tit" style="margin-bottom:14px">Roteiro de implantação em 18 meses</h2>
+    <p class="intro">Integra o ciclo de vida do HCMBoK à verificação das hipóteses e ao desenho dos incentivos, absorvendo o sprint de 90 dias da Parte II. Os três primeiros meses são de diagnóstico: nada de estrutura muda antes de a cultura ser lida.</p>
+    <div class="trilha">
+      <div class="marco" style="--cor:var(--mare)">
+        <div class="q">Meses 1–3 · Fase 1</div>
+        <h4>Patrocínio e diagnóstico</h4>
+        <ul>
+          <li>Ato formal de patrocínio da Chefia-Geral e designação do Gestor de Mudanças</li>
+          <li>Avaliação dos dez elementos culturais e mapa de stakeholders da reestruturação</li>
+          <li>Questionário de prontidão como linha de base (testa H15)</li>
+          <li>Testes documentais de H10, H11 e H16</li>
+        </ul>
+      </div>
+      <div class="marco" style="--cor:var(--mare)">
+        <div class="q">Meses 3–5 · Fase 2</div>
+        <h4>Preparo e escuta</h4>
+        <ul>
+          <li>Capacitação do Comitê e das chefias antes de qualquer anúncio</li>
+          <li>Escuta confidencial com seniores e coordenadores (testa H12 e H13)</li>
+          <li>Definição participativa do painel matricial com seus futuros usuários</li>
+          <li>Declaração formal de que o painel não alimenta avaliação individual</li>
+        </ul>
+      </div>
+      <div class="marco" style="--cor:var(--acerola)">
+        <div class="q">Meses 5–9 · Fase 3</div>
+        <h4>Kick-off e desenho dos incentivos</h4>
+        <ul>
+          <li>Kick-off com narrativa de continuidade do legado (responde a H21)</li>
+          <li>Avaliação de impactos papel a papel, dita em voz alta</li>
+          <li>Mapeamento de orientação motivacional e redesignação de articuladores (H20)</li>
+          <li>Workshops conjuntos mandioca × fruticultura (responde a H14)</li>
+        </ul>
+      </div>
+      <div class="marco" style="--cor:var(--banana)">
+        <div class="q">Meses 9–13 · Fases 4 e 5</div>
+        <h4>Decisão, reconhecimento e sustentação</h4>
+        <ul>
+          <li>Nova medição de prontidão e reunião GO / NO GO com decisão registrada</li>
+          <li>Reconhecimento específico e não comparativo; celebração em ritual já existente</li>
+          <li>Lições aprendidas conduzidas como protocolo técnico</li>
+          <li>Meses 13–18: sustentação, pesquisa pós-produção e handover ao Comitê Local</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="nota">
+  <div class="wrap">
+    <div class="nota-box">
+      <h2>Como ler este material</h2>
+      <p>São vinte e uma hipóteses, não vinte e uma conclusões. Cada uma foi escrita para poder ser refutada por um dado específico, e várias podem ser verdadeiras ao mesmo tempo. Na maioria das matrizes que não deslancham, H1, H2 e H4 aparecem juntas e se reforçam: quem não controla recurso, não influencia avaliação e não mede esforço não tem como articular nada. E quando H15 é verdadeira, boa parte das outras ainda não foi testada de verdade — porque o modelo, tecnicamente, nunca entrou em produção.</p>
+      <p>Uma observação de método: a explicação mais comum em conversas de corredor — "falta engajamento dos pesquisadores" — não está na lista, e de propósito. Comportamento individual em estrutura matricial costuma ser consequência de incentivo, de acesso a recurso e de condução da mudança. Se as vinte e uma hipóteses forem descartadas por evidência, aí sim vale examinar essa vigésima segunda.</p>
+    </div>
+  </div>
+</section>
+<section class="fontes">
+  <div class="wrap">
+    <h2>Base documental</h2>
+    <ol>
+      <li>Dossiê de Gestão de Mudanças — Aplicação da metodologia HCMBoK® à Embrapa Mandioca e Fruticultura (CNPMF), Cruz das Almas/BA. Referência corporativa: Plano Estratégico de Gestão de Mudanças, Projeto Focus, Embrapa Sede, 2017. Seções 02 a 14: ciclo de vida de seis fases, mapa de stakeholders, dez elementos de cultura organizacional, avaliação de impactos, curva de comprometimento, matriz de riscos, RACI, planos de comunicação e de treinamento, macroatividades e produtos por fase.</li>
+      <li>Práticas Motivacionais — Embrapa Mandioca e Fruticultura. Fundamentado em BERGAMINI, C. W. <em>Motivação: mitos, crenças e mal-entendidos</em>, in BERGAMINI &amp; CODA (org.), <em>Psicodinâmica da Vida Organizacional</em>, 2. ed., Atlas, 1997; com LEGAULT, L. <em>Intrinsic and Extrinsic Motivation</em>, Springer, 2016; DECI &amp; RYAN; KOHN, A. <em>Punished by Rewards</em>. Seções 01 a 06: condicionamento versus motivação, quatro efeitos colaterais da premiação, autonomia e competência percebidas, continuum da autodeterminação, quatro estilos de comportamento motivacional, recomendações de fazer e evitar.</li>
+      <li>Relatório Gerencial — Estudo de Benchmarking e Reestruturação Organizacional, V2.0 Consolidada, 20/04/2026. Seções 5, 8, 13 e 14, e hipóteses H1 a H9 do relatório diagnóstico das equipes de produto.</li>
+    </ol>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">
+    Relatório Complementar ao Estudo de Benchmarking e Reestruturação Organizacional · Partes I a V · 21 hipóteses diagnósticas, implantação pelo ciclo de vida HCMBoK® e desenho de incentivos segundo Bergamini · Documento de trabalho para a Chefia da Unidade, os Líderes de Núcleo e o Comitê de Gestão de Mudanças
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var alvos = document.querySelectorAll('.rv');
+    if (reduz || !('IntersectionObserver' in window)) {
+      alvos.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    alvos.forEach(function (el) { obs.observe(el); });
+  })();
+</script>
+</body>
+</html>
